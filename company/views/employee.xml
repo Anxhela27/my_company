@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="punonjes_form_view" model="ir.ui.view">
+            <field name="name">company.punonjes.form</field>
+            <field name="model">company.punonjes</field>
+            <field name="arch" type="xml">
+                <form string="Punonjes">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="emri"/>
+                                <field name="punonjes_code"/>
+                                <field name="mosha"/>
+                                <field name="gjinia"/>
+                                <field name="data_punesimit"/>
+                            </group>
+                            <group>
+                                <field name="email"/>
+                                <field name="phone"/>
+                                <field name="active"/>
+                                <field name="role_id"/>
+                            </group>
+                            <group>
+                                <button name="action_generate_checklist" type="object" string="Gjenero Checklist (E Hënë-E Premte)" class="oe_highlight"/>
+                            </group>
+                            <notebook>
+                                <page string="Detyrat e Caktuara">
+                                    <field name="task_ids">
+                                            <tree>
+                                                <field name="emri"/>
+                                                <field name="pershkrimi"/>
+                                            </tree>
+                                    </field>
+                                </page>
+                                <page string="Checklistat e Punonjesve">
+                                    <field name="checklist_ids">
+                                        <tree>
+                                            <field name="employee_id"/>
+                                            <field name="task_id"/>
+                                            <field name="status"/>
+                                            <field name="day_of_week"/>
+                                            <field name="is_done"/>
+                                        </tree>
+                                    </field>
+                                </page>
+                            </notebook>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="punonjes_tree_view" model="ir.ui.view">
+            <field name="name">company.punonjes.tree</field>
+            <field name="model">company.punonjes</field>
+            <field name="arch" type="xml">
+                <tree string="Punonjes">
+                    <field name="punonjes_code"/>
+                    <field name="emri"/>
+                    <field name="mosha"/>
+                    <field name="email"/>
+                    <field name="phone"/>
+                    <field name="gjinia"/>
+                    <field name="data_punesimit"/>
+                    <field name="active"/>
+                    <field name="role_id"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="punonjes_search_view" model="ir.ui.view">
+            <field name="name">company.punonjes.search</field>
+            <field name="model">company.punonjes</field>
+            <field name="arch" type="xml">
+                <search string="Punonjes">
+                    <field name="punonjes_code"/>
+                    <field name="emri"/>
+                    <field name="mosha"/>
+                    <field name="email"/>
+                    <field name="phone"/>
+                    <field name="gjinia"/>
+                    <field name="data_punesimit"/>
+                    <field name="active"/>
+                    <field name="role_id"/>
+                    <filter name="filter_male" string="Mashkull" domain="[('gjinia', '=', 'mashkull')]"/>
+                    <filter name="filter_female" string="Femer" domain="[('gjinia', '=', 'femer')]"/>
+                    <group expand="0" string="Group By">
+                        <filter string="Gjinia" name="group_by_gjinia" context="{'group_by':'gjinia'}"/>
+                        <filter string="Kuzhinier" name="chef" domain="[('role_id.roli', '=', 'kuzhinier')]"/>
+                        <filter string="Pastruese" name="cleaner" domain="[('role_id.roli', '=', 'sanitare')]"/>
+                        <filter string="Asistente Administrative" name="admin" domain="[('role_id.roli', '=', 'asistente')]"/>
+                        <filter string="Monitorues" name="monitor" domain="[('role_id.roli', '=', 'menaxher')]"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="punonjes_act_window" model="ir.actions.act_window">
+            <field name="name">Punonjes</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">company.punonjes</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Shtoni Punonjes te rinj.
+                </p>
+            </field>
+        </record>
+
+
+    </data>
+</odoo>

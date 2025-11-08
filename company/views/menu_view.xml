@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="company_menu_root"
+              name="Communication Progress"
+              sequence="10"/>
+
+    <menuitem  id="roli_menu_root"
+               name="Roli"
+               parent="company_menu_root"
+               action="role_act_window"/>
+
+    <menuitem  id="task_menu"
+               name="Detyrat"
+               parent="company_menu_root"
+               action="task_act_window"/>
+
+    <menuitem  id="punonjes_menu"
+               name="Punonjes"
+               parent="company_menu_root"
+               action="punonjes_act_window"/>
+
+    <menuitem id="checklist_menu"
+              name="Checklist view"
+              parent="company_menu_root"
+              action="checklist_act_window"/>
+
+</odoo>

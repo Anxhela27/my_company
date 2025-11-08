@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="task_form_view" model="ir.ui.view">
+            <field name="name">company.task.form</field>
+            <field name="model">company.task</field>
+            <field name="arch" type="xml">
+                <form string="Detyrat">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="task_code"/>
+                                <field name="emri"/>
+                                <field name="pershkrimi"/>
+                            </group>
+                                <group>
+                                    <field name="role_id"/>
+                                    <field name="punonjes_id"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Checklista e detyrave">
+                                <field name="checklist_ids" >
+                                        <tree>
+                                            <field name="employee_id"/>
+                                            <field name="task_id"/>
+                                            <field name="status"/>
+                                        </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="task_tree_view" model="ir.ui.view">
+            <field name="name">company.task.tree</field>
+            <field name="model">company.task</field>
+            <field name="arch" type="xml">
+                <tree string="Detyrat">
+                    <field name="task_code"/>
+                    <field name="emri"/>
+                    <field name="pershkrimi"/>
+                    <field name="role_id"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="task_search_view" model="ir.ui.view">
+            <field name="name">company.task.search</field>
+            <field name="model">company.task</field>
+            <field name="arch" type="xml">
+                <search string="Detyrat">
+                    <field name="task_code"/>
+                    <field name="emri"/>
+                    <field name="pershkrimi"/>
+                    <field name="role_id"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="task_act_window" model="ir.actions.act_window">
+            <field name="name">Detyrat</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">company.task</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Caktoni detyrat perkatese.
+                </p>
+            </field>
+        </record>
+
+
+    </data>
+</odoo>

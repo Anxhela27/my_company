@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form View -->
+    <record id="checklist_form_view" model="ir.ui.view">
+        <field name="name">company.checklist.form</field>
+        <field name="model">company.checklist</field>
+        <field name="arch" type="xml">
+            <form string="Checklist">
+                <sheet>
+                    <group>
+                        <field name="date_checked"/>
+                        <field name="status"/>
+                        <field name="notes"/>
+                        <field name="pershkrimi"/>
+                    </group>
+                    <group>
+                        <field name="task_id"/>
+                        <field name="employee_id"/>
+                        <field name="day_of_week"/>
+                        <field name="is_done"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree View -->
+    <record id="checklist_tree_view" model="ir.ui.view">
+            <field name="name">company.checklist.tree</field>
+            <field name="model">company.checklist</field>
+            <field name="arch" type="xml">
+                <tree string="Checklist">
+                    <field name="employee_id"/>
+                    <field name="day_of_week"/>
+                    <field name="is_done"/>
+                    <field name="date_checked"/>
+                </tree>
+            </field>
+        </record>
+
+    <!-- List View -->
+    <record id="checklist_search_view" model="ir.ui.view">
+        <field name="name">company.checklist.search</field>
+        <field name="model">company.checklist</field>
+        <field name="arch" type="xml">
+            <search string="Checklist">
+                <field name="employee_id"/>
+                <field name="day_of_week"/>
+                <field name="is_done"/>
+                <field name="date_checked"/>
+                <field name="status"/>
+            </search>
+        </field>
+    </record>
+    
+    <!-- Action -->
+    <record id="checklist_act_window" model="ir.actions.act_window">
+        <field name="name">Checklist </field>
+        <field name="res_model">ir.actions.act_window</field>
+        <field name="res_model">company.checklist</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Krijoni checklist per secilen dite !
+            </p>
+        </field>
+    </record>
+
+</odoo>
